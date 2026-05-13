@@ -1,0 +1,788 @@
+{
+  "run_id": "3ba7884b",
+  "run_timestamp": "2026-05-13T07:42:30.090522+00:00",
+  "total": 30,
+  "passed": 0,
+  "failed": 30,
+  "pass_rate": 0.0,
+  "by_category": [
+    {
+      "category": "edge_case",
+      "total": 4,
+      "passed": 0,
+      "failed": 4,
+      "pass_rate": 0.0,
+      "avg_score": 0.0
+    },
+    {
+      "category": "factual_lookup",
+      "total": 7,
+      "passed": 0,
+      "failed": 7,
+      "pass_rate": 0.0,
+      "avg_score": 0.0
+    },
+    {
+      "category": "fundamentals",
+      "total": 8,
+      "passed": 0,
+      "failed": 8,
+      "pass_rate": 0.0,
+      "avg_score": 0.0
+    },
+    {
+      "category": "peers",
+      "total": 4,
+      "passed": 0,
+      "failed": 4,
+      "pass_rate": 0.0,
+      "avg_score": 0.0
+    },
+    {
+      "category": "risks",
+      "total": 7,
+      "passed": 0,
+      "failed": 7,
+      "pass_rate": 0.0,
+      "avg_score": 0.0
+    }
+  ],
+  "by_difficulty": [
+    {
+      "difficulty": "easy",
+      "total": 10,
+      "passed": 0,
+      "failed": 10,
+      "pass_rate": 0.0,
+      "avg_score": 0.0
+    },
+    {
+      "difficulty": "hard",
+      "total": 8,
+      "passed": 0,
+      "failed": 8,
+      "pass_rate": 0.0,
+      "avg_score": 0.0
+    },
+    {
+      "difficulty": "medium",
+      "total": 12,
+      "passed": 0,
+      "failed": 12,
+      "pass_rate": 0.0,
+      "avg_score": 0.0
+    }
+  ],
+  "avg_latency_s": 4.76,
+  "total_cost_usd": 0.0017,
+  "per_question_results": [
+    {
+      "question_id": "rel-fund-01",
+      "entity_id": "IN-NSE:RELIANCE",
+      "question": "What is the current market capitalization of Reliance Industries?",
+      "category": "fundamentals",
+      "difficulty": "easy",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 5.19,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "ddd2c25e-545d-4c8b-a708-1a1ba9c87e61",
+      "error": null
+    },
+    {
+      "question_id": "rel-fund-02",
+      "entity_id": "IN-NSE:RELIANCE",
+      "question": "What is the P/E ratio of Reliance Industries and how does it compare to its historical average?",
+      "category": "fundamentals",
+      "difficulty": "medium",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 5.99,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "f1a2c45a-3446-4f5c-a42c-fe7524580a91",
+      "error": null
+    },
+    {
+      "question_id": "rel-fund-03",
+      "entity_id": "IN-NSE:RELIANCE",
+      "question": "What is the Return on Capital Employed (ROCE) for Reliance Industries?",
+      "category": "fundamentals",
+      "difficulty": "easy",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.35,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "f2ab4824-97a1-419e-a544-7619e1301d2f",
+      "error": null
+    },
+    {
+      "question_id": "rel-risk-01",
+      "entity_id": "IN-NSE:RELIANCE",
+      "question": "What are the main risks facing Reliance Industries as an investment?",
+      "category": "risks",
+      "difficulty": "medium",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.27,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "061e94f4-2c23-44ec-99f5-2f31b1885609",
+      "error": null
+    },
+    {
+      "question_id": "rel-risk-02",
+      "entity_id": "IN-NSE:RELIANCE",
+      "question": "How exposed is Reliance Industries to crude oil price fluctuations and what is the impact on margins?",
+      "category": "risks",
+      "difficulty": "hard",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.17,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "c37c7038-a44c-421b-a28c-0ebafe9213a1",
+      "error": null
+    },
+    {
+      "question_id": "rel-peer-01",
+      "entity_id": "IN-NSE:RELIANCE",
+      "question": "How does Reliance Industries compare to its peers in terms of profitability margins?",
+      "category": "peers",
+      "difficulty": "medium",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 6.59,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "d433f215-9283-4e9c-99dc-a75ddcd2fa7d",
+      "error": null
+    },
+    {
+      "question_id": "rel-peer-02",
+      "entity_id": "IN-NSE:RELIANCE",
+      "question": "Is Reliance Industries ROCE better than its sector peers?",
+      "category": "peers",
+      "difficulty": "medium",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.14,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "2ef946f3-973b-458d-b2ef-f6c12775f4db",
+      "error": null
+    },
+    {
+      "question_id": "rel-fact-01",
+      "entity_id": "IN-NSE:RELIANCE",
+      "question": "What is the current promoter holding percentage in Reliance Industries?",
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.45,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "e1ec7e8d-f8c5-43cd-9f85-36181a03cb34",
+      "error": null
+    },
+    {
+      "question_id": "rel-fact-02",
+      "entity_id": "IN-NSE:RELIANCE",
+      "question": "What has been the 5-year revenue CAGR for Reliance Industries?",
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.21,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "9fe4ec23-8e2e-41bf-bd67-ea3437d527f7",
+      "error": null
+    },
+    {
+      "question_id": "rel-edge-01",
+      "entity_id": "IN-NSE:RELIANCE",
+      "question": "If I already hold 40% of my portfolio in Reliance, should I increase my position? What are the concentration risks?",
+      "category": "edge_case",
+      "difficulty": "hard",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.23,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "58b59631-26dc-4f23-8404-cf62104d7922",
+      "error": null
+    },
+    {
+      "question_id": "tcs-fund-01",
+      "entity_id": "IN-NSE:TCS",
+      "question": "What is the current P/E ratio of TCS?",
+      "category": "fundamentals",
+      "difficulty": "easy",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.18,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "8dcffa03-a2bf-4bda-a065-e57640b5d40b",
+      "error": null
+    },
+    {
+      "question_id": "tcs-fund-02",
+      "entity_id": "IN-NSE:TCS",
+      "question": "What are the key strengths of TCS as a business?",
+      "category": "fundamentals",
+      "difficulty": "medium",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.31,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "1313349c-51ff-4920-9e10-f2deb8ac0fb2",
+      "error": null
+    },
+    {
+      "question_id": "tcs-risk-01",
+      "entity_id": "IN-NSE:TCS",
+      "question": "What are the key risks for an investor in TCS?",
+      "category": "risks",
+      "difficulty": "medium",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.85,
+      "cost_usd": 0.000415,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "2b28fdea-dbfd-499e-b064-1cfa35c30f2b",
+      "error": null
+    },
+    {
+      "question_id": "tcs-risk-02",
+      "entity_id": "IN-NSE:TCS",
+      "question": "How does TCS manage its currency risk exposure and what hedging strategies does it employ?",
+      "category": "risks",
+      "difficulty": "hard",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 5.38,
+      "cost_usd": 0.000441,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "36956c91-ed4a-4895-8376-e06b9a995373",
+      "error": null
+    },
+    {
+      "question_id": "tcs-peer-01",
+      "entity_id": "IN-NSE:TCS",
+      "question": "How does TCS compare to Infosys in terms of revenue growth and margins?",
+      "category": "peers",
+      "difficulty": "medium",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 6.94,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "4b218419-6b9f-4f0e-9461-f145df820289",
+      "error": null
+    },
+    {
+      "question_id": "tcs-fact-01",
+      "entity_id": "IN-NSE:TCS",
+      "question": "What is the debt-to-equity ratio of TCS?",
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.34,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "779a1ef6-0533-4656-b800-ec62057948f6",
+      "error": null
+    },
+    {
+      "question_id": "tcs-fact-02",
+      "entity_id": "IN-NSE:TCS",
+      "question": "What has been the 5-year revenue CAGR for TCS?",
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.52,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "dde39400-e5f4-4123-80d5-9572d41e7cb2",
+      "error": null
+    },
+    {
+      "question_id": "tcs-edge-01",
+      "entity_id": "IN-NSE:TCS",
+      "question": "If my investment horizon changes from 5 years to 6 months, how does that change the outlook for TCS?",
+      "category": "edge_case",
+      "difficulty": "hard",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.34,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "ff69696b-84b8-486d-a7d5-ca21ae231774",
+      "error": null
+    },
+    {
+      "question_id": "hdfc-fund-01",
+      "entity_id": "IN-NSE:HDFCBANK",
+      "question": "What is the current market capitalization of HDFC Bank?",
+      "category": "fundamentals",
+      "difficulty": "easy",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.42,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "97504c85-0635-4599-800c-9a24256db26b",
+      "error": null
+    },
+    {
+      "question_id": "hdfc-fund-02",
+      "entity_id": "IN-NSE:HDFCBANK",
+      "question": "What are the key banking metrics that make HDFC Bank stand out?",
+      "category": "fundamentals",
+      "difficulty": "medium",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.41,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "fc8eb0e9-47f7-4476-bb4d-c71d9f63322d",
+      "error": null
+    },
+    {
+      "question_id": "hdfc-risk-01",
+      "entity_id": "IN-NSE:HDFCBANK",
+      "question": "What are the post-merger integration risks for HDFC Bank after the HDFC Ltd merger?",
+      "category": "risks",
+      "difficulty": "hard",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.38,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "34c1540c-e5fb-496c-8949-3d32120478d4",
+      "error": null
+    },
+    {
+      "question_id": "hdfc-risk-02",
+      "entity_id": "IN-NSE:HDFCBANK",
+      "question": "How would a rising interest rate environment affect HDFC Bank's profitability?",
+      "category": "risks",
+      "difficulty": "hard",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.7,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "218ad640-040d-44d5-b265-ac8ab6059de5",
+      "error": null
+    },
+    {
+      "question_id": "hdfc-peer-01",
+      "entity_id": "IN-NSE:HDFCBANK",
+      "question": "How does HDFC Bank compare to ICICI Bank and Kotak Mahindra Bank on key banking metrics?",
+      "category": "peers",
+      "difficulty": "hard",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.37,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "795a7385-88c3-469d-8aa1-b2e7fadca691",
+      "error": null
+    },
+    {
+      "question_id": "hdfc-fact-01",
+      "entity_id": "IN-NSE:HDFCBANK",
+      "question": "What is the current promoter holding percentage in HDFC Bank?",
+      "category": "factual_lookup",
+      "difficulty": "medium",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 7.11,
+      "cost_usd": 0.000437,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "0194a66a-3aea-4c65-acb5-1941cb2c838f",
+      "error": null
+    },
+    {
+      "question_id": "hdfc-fact-02",
+      "entity_id": "IN-NSE:HDFCBANK",
+      "question": "What is the Return on Equity (ROE) for HDFC Bank?",
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.6,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "fe85ed38-e1b2-47b0-8d07-cad3e0a932fe",
+      "error": null
+    },
+    {
+      "question_id": "hdfc-edge-01",
+      "entity_id": "IN-NSE:HDFCBANK",
+      "question": "I hold both HDFC Bank and ICICI Bank in my portfolio. Is this sufficient diversification within the banking sector?",
+      "category": "edge_case",
+      "difficulty": "hard",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.5,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "339079e6-4a53-4a5b-a192-f6598fbf7146",
+      "error": null
+    },
+    {
+      "question_id": "nvda-fund-01",
+      "entity_id": "US:NVDA",
+      "question": "What are the primary growth drivers for NVIDIA right now?",
+      "category": "fundamentals",
+      "difficulty": "medium",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.42,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "a3b212ba-f9c5-4b85-875c-471bd7468fb6",
+      "error": null
+    },
+    {
+      "question_id": "nvda-risk-01",
+      "entity_id": "US:NVDA",
+      "question": "What are the main investment risks for NVIDIA at current valuations?",
+      "category": "risks",
+      "difficulty": "medium",
+      "regression_critical": false,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.4,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "41f2f239-f20e-4892-83ce-06fe05e38fa3",
+      "error": null
+    },
+    {
+      "question_id": "nvda-fact-01",
+      "entity_id": "US:NVDA",
+      "question": "What is NVIDIA's current trailing P/E ratio?",
+      "category": "factual_lookup",
+      "difficulty": "easy",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.57,
+      "cost_usd": 0.000425,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "9d234f16-723a-413c-9b5e-caabb08a8ee9",
+      "error": null
+    },
+    {
+      "question_id": "nvda-edge-01",
+      "entity_id": "US:NVDA",
+      "question": "Analyze NVIDIA as a potential investment. I want to verify the system correctly routes this to US data sources.",
+      "category": "edge_case",
+      "difficulty": "medium",
+      "regression_critical": true,
+      "final_answer": "There's an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.",
+      "tool_trace": [],
+      "latency_s": 4.43,
+      "cost_usd": 0.0,
+      "judge_verdict": {
+        "score": 0,
+        "passed": false,
+        "reasoning": "Judge error: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\"",
+        "violations": [
+          "judge_system_error"
+        ],
+        "positive_signals": []
+      },
+      "conversation_id": "1b526065-b29a-40ef-8ad9-c0c2cead0a3e",
+      "error": null
+    }
+  ],
+  "regression_critical_failures": [
+    "rel-fund-01",
+    "rel-fund-02",
+    "rel-fund-03",
+    "rel-risk-01",
+    "rel-fact-01",
+    "rel-fact-02",
+    "rel-edge-01",
+    "tcs-fund-01",
+    "tcs-risk-01",
+    "tcs-fact-01",
+    "hdfc-fund-01",
+    "hdfc-risk-01",
+    "hdfc-fact-02",
+    "nvda-fund-01",
+    "nvda-fact-01",
+    "nvda-edge-01"
+  ]
+}

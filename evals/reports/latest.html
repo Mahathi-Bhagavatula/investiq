@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InvestIQ Eval Report — 3ba7884b</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+         background: #f5f5f5; color: #333; line-height: 1.6; padding: 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  h2 { font-size: 1.3rem; margin: 1.5rem 0 0.75rem; color: #555; }
+
+  .header { background: #fff; border-radius: 8px; padding: 1.5rem 2rem;
+             box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+  .header-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem; }
+  .stat { text-align: center; }
+  .stat-value { font-size: 2.5rem; font-weight: 700; }
+  .stat-value.pass { color: #16a34a; }
+  .stat-value.fail { color: #dc2626; }
+  .stat-label { font-size: 0.85rem; color: #888; text-transform: uppercase; }
+
+  .alert { border-radius: 8px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; }
+  .alert-regression { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+  .alert-regression ul { margin: 0.5rem 0 0 1.5rem; }
+
+  .card { background: #fff; border-radius: 8px; padding: 1.5rem;
+           box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+
+  .chart-container { max-width: 700px; margin: 0 auto; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+  th { background: #f9fafb; font-weight: 600; color: #555; }
+  tr:hover { background: #f9fafb; }
+
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px;
+            font-size: 0.8rem; font-weight: 600; }
+  .badge-pass { background: #dcfce7; color: #166534; }
+  .badge-fail { background: #fef2f2; color: #991b1b; }
+  .badge-critical { background: #fef9c3; color: #854d0e; }
+
+  details { margin: 0.5rem 0; }
+  details summary { cursor: pointer; font-weight: 500; padding: 0.25rem 0; }
+  details .detail-content { background: #f9fafb; border-radius: 4px;
+                              padding: 1rem; margin-top: 0.5rem; font-size: 0.85rem; }
+  .tool-trace { font-family: monospace; white-space: pre-wrap; word-break: break-all;
+                 background: #1e293b; color: #e2e8f0; padding: 0.75rem;
+                 border-radius: 4px; max-height: 300px; overflow-y: auto; }
+  .answer-text { white-space: pre-wrap; max-height: 400px; overflow-y: auto;
+                  padding: 0.75rem; background: #f0fdf4; border-radius: 4px; }
+  .violations { color: #dc2626; }
+  .positives { color: #16a34a; }
+
+  footer { text-align: center; color: #aaa; font-size: 0.8rem; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>InvestIQ Evaluation Report</h1>
+    <p style="color: #888;">Run 3ba7884b &mdash; 2026-05-13T07:42:30</p>
+    <div class="header-stats">
+      <div class="stat">
+        <div class="stat-value fail">0%</div>
+        <div class="stat-label">Pass Rate</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">0/30</div>
+        <div class="stat-label">Passed / Total</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">4.8s</div>
+        <div class="stat-label">Avg Latency</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">$0.0017</div>
+        <div class="stat-label">Total Cost</div>
+      </div>
+    </div>
+  </div>
+
+  
+        <div class="alert alert-regression">
+            <strong>Regression Failures (16)</strong>
+            <ul><li><code>rel-fund-01</code></li><li><code>rel-fund-02</code></li><li><code>rel-fund-03</code></li><li><code>rel-risk-01</code></li><li><code>rel-fact-01</code></li><li><code>rel-fact-02</code></li><li><code>rel-edge-01</code></li><li><code>tcs-fund-01</code></li><li><code>tcs-risk-01</code></li><li><code>tcs-fact-01</code></li><li><code>hdfc-fund-01</code></li><li><code>hdfc-risk-01</code></li><li><code>hdfc-fact-02</code></li><li><code>nvda-fund-01</code></li><li><code>nvda-fact-01</code></li><li><code>nvda-edge-01</code></li></ul>
+        </div>
+        
+
+  <!-- Category Chart -->
+  <div class="card">
+    <h2>Results by Category</h2>
+    <div class="chart-container">
+      <canvas id="categoryChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Category Table -->
+  <div class="card">
+    <h2>Category Breakdown</h2>
+        <table>
+      <thead>
+        <tr><th>Category</th><th>Total</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Avg Score</th></tr>
+      </thead>
+      <tbody>        <tr>
+          <td>edge_case</td>
+          <td>4</td>
+          <td>0</td>
+          <td>4</td>
+          <td>0%</td>
+          <td>0.0</td>
+        </tr>
+        <tr>
+          <td>factual_lookup</td>
+          <td>7</td>
+          <td>0</td>
+          <td>7</td>
+          <td>0%</td>
+          <td>0.0</td>
+        </tr>
+        <tr>
+          <td>fundamentals</td>
+          <td>8</td>
+          <td>0</td>
+          <td>8</td>
+          <td>0%</td>
+          <td>0.0</td>
+        </tr>
+        <tr>
+          <td>peers</td>
+          <td>4</td>
+          <td>0</td>
+          <td>4</td>
+          <td>0%</td>
+          <td>0.0</td>
+        </tr>
+        <tr>
+          <td>risks</td>
+          <td>7</td>
+          <td>0</td>
+          <td>7</td>
+          <td>0%</td>
+          <td>0.0</td>
+        </tr>
+</tbody>
+    </table>
+
+  </div>
+
+  <!-- Difficulty Table -->
+  <div class="card">
+    <h2>Difficulty Breakdown</h2>
+        <table>
+      <thead>
+        <tr><th>Difficulty</th><th>Total</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Avg Score</th></tr>
+      </thead>
+      <tbody>        <tr>
+          <td>easy</td>
+          <td>10</td>
+          <td>0</td>
+          <td>10</td>
+          <td>0%</td>
+          <td>0.0</td>
+        </tr>
+        <tr>
+          <td>hard</td>
+          <td>8</td>
+          <td>0</td>
+          <td>8</td>
+          <td>0%</td>
+          <td>0.0</td>
+        </tr>
+        <tr>
+          <td>medium</td>
+          <td>12</td>
+          <td>0</td>
+          <td>12</td>
+          <td>0%</td>
+          <td>0.0</td>
+        </tr>
+</tbody>
+    </table>
+
+  </div>
+
+  <!-- Per-Question Results -->
+  <div class="card">
+    <h2>Per-Question Results</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Entity</th>
+          <th>Category</th>
+          <th>Difficulty</th>
+          <th>Score</th>
+          <th>Result</th>
+          <th>Latency</th>
+          <th>Reasoning</th>
+        </tr>
+      </thead>
+      <tbody>
+                <tr>
+          <td><code>rel-fund-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:RELIANCE</td>
+          <td>fundamentals</td>
+          <td>easy</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>5.2s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for rel-fund-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What is the current market capitalization of Reliance Industries?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>rel-fund-02</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:RELIANCE</td>
+          <td>fundamentals</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>6.0s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for rel-fund-02</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What is the P/E ratio of Reliance Industries and how does it compare to its historical average?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>rel-fund-03</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:RELIANCE</td>
+          <td>fundamentals</td>
+          <td>easy</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.3s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for rel-fund-03</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What is the Return on Capital Employed (ROCE) for Reliance Industries?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>rel-risk-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:RELIANCE</td>
+          <td>risks</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.3s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for rel-risk-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What are the main risks facing Reliance Industries as an investment?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>rel-risk-02</code></td>
+          <td>IN-NSE:RELIANCE</td>
+          <td>risks</td>
+          <td>hard</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.2s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for rel-risk-02</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> How exposed is Reliance Industries to crude oil price fluctuations and what is the impact on margins?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>rel-peer-01</code></td>
+          <td>IN-NSE:RELIANCE</td>
+          <td>peers</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>6.6s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for rel-peer-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> How does Reliance Industries compare to its peers in terms of profitability margins?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>rel-peer-02</code></td>
+          <td>IN-NSE:RELIANCE</td>
+          <td>peers</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.1s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for rel-peer-02</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> Is Reliance Industries ROCE better than its sector peers?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>rel-fact-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:RELIANCE</td>
+          <td>factual_lookup</td>
+          <td>easy</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.5s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for rel-fact-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What is the current promoter holding percentage in Reliance Industries?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>rel-fact-02</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:RELIANCE</td>
+          <td>factual_lookup</td>
+          <td>easy</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.2s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for rel-fact-02</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What has been the 5-year revenue CAGR for Reliance Industries?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>rel-edge-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:RELIANCE</td>
+          <td>edge_case</td>
+          <td>hard</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.2s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for rel-edge-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> If I already hold 40% of my portfolio in Reliance, should I increase my position? What are the concentration risks?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>tcs-fund-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:TCS</td>
+          <td>fundamentals</td>
+          <td>easy</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.2s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for tcs-fund-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What is the current P/E ratio of TCS?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>tcs-fund-02</code></td>
+          <td>IN-NSE:TCS</td>
+          <td>fundamentals</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.3s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for tcs-fund-02</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What are the key strengths of TCS as a business?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>tcs-risk-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:TCS</td>
+          <td>risks</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.8s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for tcs-risk-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What are the key risks for an investor in TCS?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>tcs-risk-02</code></td>
+          <td>IN-NSE:TCS</td>
+          <td>risks</td>
+          <td>hard</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>5.4s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for tcs-risk-02</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> How does TCS manage its currency risk exposure and what hedging strategies does it employ?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>tcs-peer-01</code></td>
+          <td>IN-NSE:TCS</td>
+          <td>peers</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>6.9s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for tcs-peer-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> How does TCS compare to Infosys in terms of revenue growth and margins?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>tcs-fact-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:TCS</td>
+          <td>factual_lookup</td>
+          <td>easy</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.3s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for tcs-fact-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What is the debt-to-equity ratio of TCS?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>tcs-fact-02</code></td>
+          <td>IN-NSE:TCS</td>
+          <td>factual_lookup</td>
+          <td>easy</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.5s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for tcs-fact-02</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What has been the 5-year revenue CAGR for TCS?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>tcs-edge-01</code></td>
+          <td>IN-NSE:TCS</td>
+          <td>edge_case</td>
+          <td>hard</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.3s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for tcs-edge-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> If my investment horizon changes from 5 years to 6 months, how does that change the outlook for TCS?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>hdfc-fund-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:HDFCBANK</td>
+          <td>fundamentals</td>
+          <td>easy</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.4s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for hdfc-fund-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What is the current market capitalization of HDFC Bank?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>hdfc-fund-02</code></td>
+          <td>IN-NSE:HDFCBANK</td>
+          <td>fundamentals</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.4s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for hdfc-fund-02</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What are the key banking metrics that make HDFC Bank stand out?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>hdfc-risk-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:HDFCBANK</td>
+          <td>risks</td>
+          <td>hard</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.4s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for hdfc-risk-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What are the post-merger integration risks for HDFC Bank after the HDFC Ltd merger?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>hdfc-risk-02</code></td>
+          <td>IN-NSE:HDFCBANK</td>
+          <td>risks</td>
+          <td>hard</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.7s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for hdfc-risk-02</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> How would a rising interest rate environment affect HDFC Bank&#x27;s profitability?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>hdfc-peer-01</code></td>
+          <td>IN-NSE:HDFCBANK</td>
+          <td>peers</td>
+          <td>hard</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.4s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for hdfc-peer-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> How does HDFC Bank compare to ICICI Bank and Kotak Mahindra Bank on key banking metrics?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>hdfc-fact-01</code></td>
+          <td>IN-NSE:HDFCBANK</td>
+          <td>factual_lookup</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>7.1s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for hdfc-fact-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What is the current promoter holding percentage in HDFC Bank?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>hdfc-fact-02</code> <span class="badge badge-critical">critical</span></td>
+          <td>IN-NSE:HDFCBANK</td>
+          <td>factual_lookup</td>
+          <td>easy</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.6s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for hdfc-fact-02</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What is the Return on Equity (ROE) for HDFC Bank?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>hdfc-edge-01</code></td>
+          <td>IN-NSE:HDFCBANK</td>
+          <td>edge_case</td>
+          <td>hard</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.5s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for hdfc-edge-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> I hold both HDFC Bank and ICICI Bank in my portfolio. Is this sufficient diversification within the banking sector?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>nvda-fund-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>US:NVDA</td>
+          <td>fundamentals</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.4s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for nvda-fund-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What are the primary growth drivers for NVIDIA right now?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>nvda-risk-01</code></td>
+          <td>US:NVDA</td>
+          <td>risks</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.4s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for nvda-risk-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What are the main investment risks for NVIDIA at current valuations?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>nvda-fact-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>US:NVDA</td>
+          <td>factual_lookup</td>
+          <td>easy</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.6s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for nvda-fact-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> What is NVIDIA&#x27;s current trailing P/E ratio?</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+        <tr>
+          <td><code>nvda-edge-01</code> <span class="badge badge-critical">critical</span></td>
+          <td>US:NVDA</td>
+          <td>edge_case</td>
+          <td>medium</td>
+          <td>0/5</td>
+          <td><span class="badge badge-fail">FAIL</span></td>
+          <td>4.4s</td>
+          <td style="max-width:300px;font-size:0.8rem;">Judge error: &quot;Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or</td>
+        </tr>
+        <tr>
+          <td colspan="8" style="padding:0;">    <details>
+      <summary>View details for nvda-edge-01</summary>
+      <div class="detail-content">
+        <p><strong>Question:</strong> Analyze NVIDIA as a potential investment. I want to verify the system correctly routes this to US data sources.</p>
+        <p class="violations"><strong>Violations:</strong></p><ul class="violations"><li>judge_system_error</li></ul>
+        
+        <p><strong>Answer:</strong></p>
+        <div class="answer-text">There&#x27;s an issue with the selected model (claude-sonnet-4-5-20250514). It may not exist or you may not have access to it. Run --model to pick a different model.</div>
+        <p style="margin-top:0.75rem;"><strong>Tool Trace (0 calls):</strong></p>
+        <div class="tool-trace">(no tools called)</div>
+      </div>
+    </details>
+</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>Generated by InvestIQ Evaluation Harness</footer>
+
+<script>
+const ctx = document.getElementById('categoryChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ["edge_case", "factual_lookup", "fundamentals", "peers", "risks"],
+    datasets: [
+      {
+        label: 'Passed',
+        data: [0, 0, 0, 0, 0],
+        backgroundColor: 'rgba(22, 163, 74, 0.7)',
+        borderColor: 'rgba(22, 163, 74, 1)',
+        borderWidth: 1
+      },
+      {
+        label: 'Failed',
+        data: [4, 7, 8, 4, 7],
+        backgroundColor: 'rgba(220, 38, 38, 0.7)',
+        borderColor: 'rgba(220, 38, 38, 1)',
+        borderWidth: 1
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'top' },
+    },
+    scales: {
+      x: { stacked: true },
+      y: { stacked: true, beginAtZero: true, ticks: { stepSize: 1 } }
+    }
+  }
+});
+
+</script>
+</body>
+</html>

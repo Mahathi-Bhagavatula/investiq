@@ -1,0 +1,5 @@
+{
+  "model": "claude-sonnet-4-5",
+  "permission_mode": "default",
+  "max_thinking_tokens": 8000
+}

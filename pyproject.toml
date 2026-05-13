@@ -1,0 +1,61 @@
+[project]
+name = "investiq"
+version = "0.1.0"
+description = "Agentic investment-research copilot for Indian financial advisors"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "claude-agent-sdk",
+    "langgraph",
+    "fastapi",
+    "uvicorn[standard]",
+    "pymilvus[milvus-lite]",
+    "httpx",
+    "python-dotenv",
+    "voyageai",
+    "pydantic",
+    "anthropic",
+    "yfinance",
+    "pandas",
+    "aiosqlite",
+    "typer",
+    "rich",
+    "beautifulsoup4",
+    "lxml",
+    "nsepy",
+    "pypdf",
+    "tiktoken",
+    "rapidfuzz",
+    "datasets",
+    "sec-edgar-downloader",
+    "sse-starlette",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "ruff",
+    "mypy",
+    "respx",
+]
+
+[project.scripts]
+investiq = "cli.investiq:app"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "TCH"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
