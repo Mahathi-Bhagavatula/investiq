@@ -13,8 +13,7 @@ build/
 venv/
 env/
 
-# uv
-.python-version
+# uv (keep .python-version tracked for reproducibility)
 
 # Environment variables
 .env

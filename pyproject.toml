@@ -29,6 +29,7 @@ dependencies = [
     "datasets",
     "sec-edgar-downloader",
     "sse-starlette",
+    "setuptools<81",
 ]
 
 [project.optional-dependencies]
